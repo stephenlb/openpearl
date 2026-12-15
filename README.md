@@ -7,21 +7,21 @@
   <a href="LICENSE"><img alt="License: Apache 2.0" src="https://img.shields.io/badge/License-Apache%202.0-blue.svg" /></a>
 </p>
 
-# Mutable Software Framework (MSF)
+# Software Factory
 
 _Software that changes when your customers ask. Request in, sandboxed extension live in minutes._
 
 Open source under the [Apache License 2.0](LICENSE).
 
-MSF lets your product's customers reshape it. A customer describes a change in plain language. An agent writes it as an extension that only that customer's tenant can see, automated checks gate it, and it is merged and deployed within minutes. No ticket queue, no roadmap negotiation, no fork per customer.
+Software Factory lets your product's customers reshape it. A customer describes a change in plain language. An agent writes it as an extension that only that customer's tenant can see, automated checks gate it, and it is merged and deployed within minutes. No ticket queue, no roadmap negotiation, no fork per customer.
 
-MSF is made of three parts:
+Software Factory is made of three parts:
 
 - **The host and platform** (`framework/`): multi-tenant runtime with Postgres row-level security and memory-capped worker isolates, so a cross-tenant leak is impossible by construction.
 - **The intake service** (`intake/`): takes customer requests, ties them to the tenant from the customer's login, and files them as signed GitHub issues.
 - **OpenPearl** (`.github/workflows/`): the GitHub Actions engine that turns issues into merged PRs. It builds the tenant extensions, and it can also run as a standalone ticket-to-PR robot for your own repo. See [OpenPearl](#openpearl-the-engine).
 
-## How MSF works
+## How Software Factory works
 
 Customer requests use their own pipeline, `.github/workflows/tenant-feature.yml`. It merges and deploys automatically because the platform makes a cross-tenant leak impossible by construction, and evals check whatever the platform can't rule out.
 
@@ -45,7 +45,7 @@ See [framework/README.md](framework/README.md) for architecture and setup, [fram
 
 _Ticket in, merged PR out. A tiny robot night shift for your GitHub repo._
 
-OpenPearl is the pipeline that powers MSF, and it works on its own too. The small stuff? Let the little robot handle it while you get a drink from the vending machine.
+OpenPearl is the pipeline that powers Software Factory, and it works on its own too. The small stuff? Let the little robot handle it while you get a drink from the vending machine.
 
 OpenPearl reads a ticket, implements it, opens a PR, reviews it in a loop and auto-merges. All as a GitHub workflow. If it isn't confident, it waves politely and hands the PR to a human. Seamlessly integrates into your existing CI/CD.
 

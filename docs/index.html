@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mutable Software Framework (MSF) · OpenPearl</title>
+<title>Software Factory · OpenPearl</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -23,8 +23,8 @@
     </div>
   </nav>
   <section class="hero">
-    <p class="eyebrow">Mutable Software Framework (MSF), powered by OpenPearl</p>
-    <p class="subtitle">MSF</p>
+    <p class="eyebrow">Software Factory, powered by OpenPearl</p>
+    <p class="subtitle">Software Factory</p>
     <h1>Your Customers Ask, the Software Changes</h1>
     <p class="lead">A customer describes a change. An agent builds it as a sandboxed extension for their tenant, automated checks gate it, and it ships in minutes.</p>
     <a class="cta" href="#install">Get started</a>
@@ -34,7 +34,7 @@
 </header>
 <main class="home">
   <section class="intro">
-    <p>MSF is open source on <a href="https://github.com/stephenlb/openpearl">GitHub</a>. Its engine, OpenPearl, is a GitHub workflow that turns tickets into merged PRs, and it also works standalone for your own repo. It reads a ticket, implements it, opens a PR, reviews it in a loop and auto-merges. All as a GitHub workflow. If it isn't confident, it hands the PR to a human. Seamlessly integrates into your existing CI/CD.</p>
+    <p>Software Factory is open source on <a href="https://github.com/stephenlb/openpearl">GitHub</a>. Its engine, OpenPearl, is a GitHub workflow that turns tickets into merged PRs, and it also works standalone for your own repo. It reads a ticket, implements it, opens a PR, reviews it in a loop and auto-merges. All as a GitHub workflow. If it isn't confident, it hands the PR to a human. Seamlessly integrates into your existing CI/CD.</p>
     <ul class="flow" aria-label="Pipeline">
       <li>Ticket</li><li>Implement</li><li>Pull request</li><li>Review loop</li><li>Eval</li><li>Merge</li>
     </ul>
@@ -110,11 +110,11 @@ gh issue create -t "Button is misaligned" \
   </section>
   <section id="framework" class="split">
     <div class="head">
-      <p class="eyebrow">Mutable Software Framework</p>
-      <h2>How MSF ships a customer request</h2>
+      <p class="eyebrow">Software Factory</p>
+      <h2>How Software Factory ships a customer request</h2>
     </div>
     <div class="body">
-      <p>MSF takes feature requests straight from your product's customers. Each request ships as a <strong>tenant extension</strong>: a sandboxed plugin that only the requesting customer's tenant can see. It is merged and deployed automatically, typically in about five minutes, with no human in the loop. That's safe because the platform makes a cross-tenant leak impossible by construction, and evals check whatever the platform can't rule out.</p>
+      <p>Software Factory takes feature requests straight from your product's customers. Each request ships as a <strong>tenant extension</strong>: a sandboxed plugin that only the requesting customer's tenant can see. It is merged and deployed automatically, typically in about five minutes, with no human in the loop. That's safe because the platform makes a cross-tenant leak impossible by construction, and evals check whatever the platform can't rule out.</p>
       <ol class="rows">
         <li><strong>Intake</strong> The customer submits a request in your product. The tenant comes from their login, and the request is signed and filed as an issue by your GitHub App.</li>
         <li><strong>Triage</strong> An eval rejects requests for other tenants' data, admin rights, auth or plan changes, outbound network calls or attempts to steer the pipeline. Unclear requests get clarifying questions instead.</li>
@@ -185,7 +185,7 @@ git push origin add-openpearl</code></pre>
         <li>Add the secret <code>ANTHROPIC_API_KEY</code> under <strong>Settings &gt; Secrets and variables &gt; Actions</strong>.</li>
         <li>Open a pull request from the <code>add-openpearl</code> branch and merge it, then open an issue and watch the robot work.</li>
       </ol>
-      <p class="note">See the <a href="https://github.com/stephenlb/openpearl">README</a> for full setup instructions. To let customers request features, follow the <a href="https://github.com/stephenlb/openpearl/blob/main/framework/README.md#setup">Mutable Software Framework setup</a>.</p>
+      <p class="note">See the <a href="https://github.com/stephenlb/openpearl">README</a> for full setup instructions. To let customers request features, follow the <a href="https://github.com/stephenlb/openpearl/blob/main/framework/README.md#setup">Software Factory setup</a>.</p>
     </div>
   </section>
 </main>

@@ -1,4 +1,4 @@
-# OpenPearl: Mutable Software Framework
+# OpenPearl: Software Factory
 
 Customers ask for features, and each feature ships as a tenant extension within minutes, with no human in the loop. Fully automatic merge is safe here because of how the system is built: a customer's code can't touch the core, auth or another tenant's data. Evals are the second line of defense, and the runtime is the third.
 
