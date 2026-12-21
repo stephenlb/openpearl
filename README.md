@@ -114,7 +114,7 @@ PRs from forks are ignored, as are bot comments and the pipeline's own comments 
 
 ## Setup
 
-1. Copy the `.github/workflows/` directory (the workflow files, `evals/`, and `scripts/` folders) from this repository into the root of your own project, then commit and push it. Only copy the Jira and Trello workflows if you use those integrations.
+1. Copy the `.github/workflows/` directory (the workflow files, `evals/`, and `scripts/` folders) from this repository into the root of your own project, then commit and push it. Only copy the Jira, Trello and Linear workflows if you use those integrations.
 2. Enable **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**.
 3. Add the secrets for one provider below under **Settings → Secrets and variables → Actions**.
 
@@ -301,6 +301,50 @@ curl -s -X POST "https://api.trello.com/1/cards" \
   --data-urlencode "key=$TRELLO_API_KEY" \
   --data-urlencode "token=$TRELLO_TOKEN"   # returns the new card, including its shortLink
 ```
+
+## Optional: Linear
+
+`.github/workflows/linear-to-issue.yml` works like the Jira/Trello import. It polls Linear for issues in the configured "Todo" state and, for each one, it:
+
+- creates a GitHub issue titled `[TEAM-123] <title>`, which starts the normal flow,
+- comments on the Linear issue with the issue link,
+- moves the Linear issue to your "In Progress" state.
+
+To set up, create a Linear [personal API key](https://linear.app/settings/account/security) for a user who can read, comment on, and update issues in the target teams. Then add:
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `LINEAR_API_KEY` | Secret | Yes | Linear API key. |
+| `LINEAR_TEAM_KEYS` | Variable | Yes | Comma-separated Linear team keys, e.g. `TEAM,PLAT`. |
+| `LINEAR_TODO_STATE` | Variable | No | State to import issues from. Defaults to `Todo`. |
+| `LINEAR_IN_PROGRESS_STATE` | Variable | No | State imported issues are moved to. Defaults to `In Progress`. |
+| `PUSH_TOKEN` | Secret | Yes | See [GitHub token](#optional-github-token). Required so pipeline-created issues and comments trigger workflows. |
+
+Polling is disabled by default (the workflow only runs on manual dispatch). To enable it, uncomment the `schedule` lines at the top of `linear-to-issue.yml` and commit to `main`. Issues carry a hidden `linear-key` marker, so an issue is never imported twice. Comments are not synced back to Linear.
+
+### Adding issues from the CLI
+
+Create an issue with `curl` using the same credentials as the workflow (the issue must be in the configured "Todo" state to be imported):
+
+```sh
+export LINEAR_API_KEY=...
+
+# Look up the team ID for your team key
+TEAM_ID=$(curl -sS https://api.linear.app/graphql \
+  -H 'Content-Type: application/json' -H "Authorization: $LINEAR_API_KEY" \
+  -d '{"query":"query($key:String!){teams(filter:{key:{eq:$key}}){nodes{id}}}","variables":{"key":"TEAM"}}' \
+  | jq -r '.data.teams.nodes[0].id')
+
+curl -sS https://api.linear.app/graphql \
+  -H 'Content-Type: application/json' -H "Authorization: $LINEAR_API_KEY" \
+  -d "$(jq -n \
+    --arg teamId "$TEAM_ID" \
+    --arg title 'Add dark mode toggle' \
+    --arg description 'Add a toggle to the settings page.' \
+    '{query:"mutation($input:IssueCreateInput!){issueCreate(input:$input){success issue{identifier url}}}",variables:{input:{teamId:$teamId,title:$title,description:$description}}}')"
+```
+
+The example creates the issue in your team's default state; if that isn't your configured "Todo" state, move it to "Todo" in Linear (or pass a `stateId`) before the importer picks it up.
 
 ## Acceptance tests
 
